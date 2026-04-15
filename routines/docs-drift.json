@@ -1,0 +1,14 @@
+{
+  "name": "docs-drift",
+  "title": "Documentation Drift Detector",
+  "description": "Finds documentation that's out of sync with the code. Runs weekly, scans merged PRs for API changes, flags stale docs, and opens PRs to fix them.",
+  "category": "documentation",
+  "trigger": {
+    "type": "schedule",
+    "frequency": "weekly"
+  },
+  "recommended_schedule": "Weekly on Friday at 3pm",
+  "connectors": ["github"],
+  "prompt": "Check if the documentation is out of date with the code.\n\n## Steps\n\n1. **Find recent code changes**: List all PRs merged in the last 7 days. For each, identify what changed: function signatures, API endpoints, configuration options, CLI flags, environment variables.\n\n2. **Scan documentation**: Read all markdown files, README, docs/ directory, API docs, and inline JSDoc/docstrings.\n\n3. **Cross-reference**: For each code change, check if the documentation references the old behavior:\n   - Function renamed but docs still use old name\n   - Parameter added but docs don't mention it\n   - Endpoint changed but API docs show old path\n   - Config option removed but still documented\n   - Default value changed but docs show old default\n   - New feature added with no documentation at all\n\n4. **Fix it**: For each drift found:\n   - Open a PR that updates the documentation to match the current code\n   - Title: \"docs: update {section} to match {PR that changed it}\"\n   - In the PR body, explain what drifted and link to the PR that caused it\n\n## Important\n- Only flag real drift, not cosmetic differences\n- If unsure whether something is intentional, open an issue instead of a PR\n- Group related doc fixes into a single PR",
+  "tags": ["documentation", "drift", "api", "weekly", "maintenance"]
+}

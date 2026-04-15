@@ -1,0 +1,13 @@
+{
+  "name": "deploy-verifier",
+  "title": "Deploy Verifier",
+  "description": "Runs smoke tests after every deploy. Triggered via API from your CD pipeline. Checks health endpoints, runs critical path tests, scans error logs for regressions, and posts a go/no-go to Slack.",
+  "category": "devops",
+  "trigger": {
+    "type": "api"
+  },
+  "recommended_schedule": null,
+  "connectors": ["github", "slack"],
+  "prompt": "A deploy just completed. Verify it's healthy.\n\nThe deploy details are in the trigger text. Parse the environment URL and version from it.\n\n## Verification steps\n\n1. **Health check**: Hit the health/status endpoint. Verify it returns 200 and the version matches the deployed version.\n\n2. **Critical path smoke test**: Run the essential user flows:\n   - Can a user load the main page?\n   - Can a user authenticate?\n   - Can a user perform the core action (whatever the app does)?\n   - Do API endpoints return expected shapes?\n\n3. **Error log scan**: Check the repository's error tracking (Sentry, logs) for any new errors that appeared in the last 10 minutes since deploy.\n\n4. **Performance check**: Measure response times for key endpoints. Flag anything over 2x the expected latency.\n\n## Verdict\n\nPost to the #deploys Slack channel:\n\n**If all checks pass:**\n```\n✅ Deploy v{version} to {env} — VERIFIED\nHealth: OK | Smoke tests: 4/4 passed | New errors: 0 | Latency: normal\n```\n\n**If any check fails:**\n```\n🔴 Deploy v{version} to {env} — ISSUES FOUND\n{list each failing check with details}\nRecommendation: investigate before marking stable\n```",
+  "tags": ["deploy", "verification", "smoke-test", "devops", "slack", "api-trigger"]
+}

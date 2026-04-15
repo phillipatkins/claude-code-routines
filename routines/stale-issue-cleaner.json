@@ -1,0 +1,14 @@
+{
+  "name": "stale-issue-cleaner",
+  "title": "Stale Issue Cleaner",
+  "description": "Triages old issues every night. Labels stale issues, asks for updates, auto-closes abandoned ones, and posts a summary to Slack so the team knows what changed.",
+  "category": "project-management",
+  "trigger": {
+    "type": "schedule",
+    "frequency": "daily"
+  },
+  "recommended_schedule": "Daily at 6am",
+  "connectors": ["github", "slack"],
+  "prompt": "Triage stale issues in this repository.\n\n## Rules\n\n1. **Stale warning** (30+ days inactive): Add the label `stale` and post a comment: \"This issue has been inactive for 30 days. If this is still relevant, please comment with an update. Otherwise it will be closed in 14 days.\"\n\n2. **Auto-close** (44+ days inactive, already labeled `stale`): Close the issue with a comment: \"Closing due to inactivity. Feel free to reopen if this is still needed.\"\n\n3. **Never close**: Skip issues with any of these labels: `pinned`, `security`, `bug-confirmed`, `help-wanted`, `good-first-issue`.\n\n4. **Smart triage** for issues without labels:\n   - Read the issue title and body\n   - Add appropriate labels: `bug`, `feature`, `question`, `documentation`\n   - If it mentions a specific file or function, add a label for that area if area labels exist\n\n## Slack summary\n\nAfter processing, post a summary to the #dev channel:\n- How many issues were warned\n- How many were auto-closed\n- How many were newly labeled\n- Any issues that look urgent but have no assignee\n\n## Important\n- Don't close issues that have recent discussion even if the original author is inactive\n- Don't close issues with linked PRs that are still open\n- Be polite in all comments",
+  "tags": ["issues", "triage", "stale", "cleanup", "slack"]
+}

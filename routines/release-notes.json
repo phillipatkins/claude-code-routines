@@ -1,0 +1,14 @@
+{
+  "name": "release-notes",
+  "title": "Release Notes Generator",
+  "description": "Generates polished release notes when a new release is published. Reads all commits since the last release, groups by category, and updates the release description on GitHub.",
+  "category": "documentation",
+  "trigger": {
+    "type": "github",
+    "event": "release.published"
+  },
+  "recommended_schedule": null,
+  "connectors": ["github"],
+  "prompt": "A new release was just published. Generate release notes for it.\n\n## Steps\n\n1. Find the previous release tag.\n2. List all commits between the previous tag and this release.\n3. For each commit, read the diff to understand the actual change (don't just use the commit message).\n4. Group changes:\n\n   🚀 **New Features** — new user-facing functionality\n   🐛 **Bug Fixes** — corrections\n   ⚡ **Performance** — speed/resource improvements\n   💥 **Breaking Changes** — things that require user action\n   📖 **Documentation** — doc improvements\n   🔧 **Maintenance** — deps, CI, refactoring\n\n5. Write each entry as a clear sentence from the user's perspective:\n   - Good: \"PDF exports now include page numbers and a table of contents\"\n   - Bad: \"Added page number rendering in PDFExportService.render()\"\n\n6. Add a **Contributors** section listing everyone who committed.\n\n7. Add an **Upgrade guide** section if there are breaking changes, with exact steps.\n\n8. Update the release description on GitHub with the generated notes.\n\n## Format\n```\n## What's New in v{version}\n\n🚀 **Features**\n- Feature description (#PR)\n\n🐛 **Bug Fixes**\n- Fix description (#PR)\n\n💥 **Breaking Changes**\n- What changed and what to do about it\n\n### Contributors\n@user1, @user2, @user3\n```",
+  "tags": ["release", "notes", "github", "documentation", "auto"]
+}

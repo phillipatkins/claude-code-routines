@@ -1,0 +1,14 @@
+{
+  "name": "bug-triage",
+  "title": "Bug Triage Bot",
+  "description": "Automatically triages new bug reports. Reads the issue, attempts to reproduce, identifies the likely cause in the codebase, labels by severity and area, and assigns to the right person.",
+  "category": "project-management",
+  "trigger": {
+    "type": "github",
+    "event": "issues.opened"
+  },
+  "recommended_schedule": null,
+  "connectors": ["github"],
+  "prompt": "A new issue was just opened. Triage it.\n\n## Steps\n\n1. **Read the issue**: Understand what the reporter is describing. Is it a bug, feature request, question, or something else?\n\n2. **If it's a bug**:\n   a. Search the codebase for the area of code likely responsible\n   b. Check if this is a duplicate of an existing issue\n   c. Assess severity:\n      - **critical**: data loss, security vulnerability, complete feature breakage\n      - **high**: major feature broken, no workaround\n      - **medium**: feature broken but has workaround\n      - **low**: cosmetic, minor inconvenience\n   d. Identify the component/area (auth, API, UI, database, etc.)\n\n3. **Label the issue**:\n   - Type: `bug`, `feature-request`, `question`, or `documentation`\n   - Severity: `critical`, `high`, `medium`, or `low`\n   - Area: based on the component affected (use existing repo labels if they exist)\n\n4. **Post a triage comment**:\n   ```\n   ## Triage\n   **Type**: Bug\n   **Severity**: Medium\n   **Area**: Authentication\n   **Likely cause**: {file}:{line} — {brief explanation}\n   **Duplicate?**: No (or: Possibly related to #{issue_number})\n   ```\n\n5. **If it's not a bug**: Label appropriately and post a helpful response. For questions, answer if possible. For feature requests, add the `feature-request` label.\n\n## Rules\n- Be welcoming to new contributors\n- Don't close issues without explanation\n- If you can't determine the cause, say so honestly",
+  "tags": ["triage", "bugs", "issues", "github", "labels", "auto"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "daily-standup",
+  "title": "Daily Standup Summary",
+  "description": "Posts a daily development summary to Slack every morning. Covers yesterday's merged PRs, open PRs awaiting review, new issues, and CI status — so standup meetings can focus on decisions, not status updates.",
+  "category": "team",
+  "trigger": {
+    "type": "schedule",
+    "frequency": "weekdays"
+  },
+  "recommended_schedule": "Weekdays at 8:30am",
+  "connectors": ["github", "slack"],
+  "prompt": "Generate a daily standup summary for the team.\n\n## Gather data\n\n1. **Merged yesterday**: All PRs merged in the last 24 hours. For each: title, author, one-line summary of what it does.\n\n2. **Awaiting review**: All open PRs that have no approving review yet. For each: title, author, how long it's been open, number of comments.\n\n3. **New issues**: Issues opened in the last 24 hours. For each: title, labels, whether it's assigned.\n\n4. **CI status**: Is the main branch green? Any failing checks?\n\n5. **Release status**: Is there a pending release? How many commits since last tag?\n\n## Format\n\nPost to #standup on Slack:\n\n```\n☀️ Daily Standup — {date}\n\n📦 Shipped yesterday ({count}):\n• {PR title} by @{author} — {one-line summary}\n\n👀 Needs review ({count}):\n• {PR title} by @{author} — open {N} days\n\n🐛 New issues ({count}):\n• {issue title} [{labels}]\n\n🚦 CI: {green/red} | Release: {N commits since v{last_tag}}\n```\n\nKeep it scannable. No paragraphs. If a section is empty, skip it entirely. If everything is green and quiet, just post: \"☀️ All clear — nothing needs attention today.\"",
+  "tags": ["standup", "daily", "slack", "team", "summary"]
+}

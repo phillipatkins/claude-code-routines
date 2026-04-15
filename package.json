@@ -1,0 +1,42 @@
+{
+  "name": "claude-code-routines",
+  "version": "0.1.0",
+  "description": "Ready-to-use routine templates for Claude Code. Install pre-built automations in one command — PR reviews, security scans, changelog generation, and more.",
+  "type": "module",
+  "bin": {
+    "claude-code-routines": "./bin/cli.mjs"
+  },
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node bin/cli.mjs"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "routines",
+    "automation",
+    "anthropic",
+    "ai",
+    "github",
+    "devops",
+    "pr-review",
+    "ci-cd",
+    "scheduled-tasks"
+  ],
+  "author": "Phil Atkins",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phillipatkins/claude-code-routines"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin",
+    "src",
+    "routines",
+    "README.md",
+    "LICENSE"
+  ]
+}

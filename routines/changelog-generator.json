@@ -1,0 +1,14 @@
+{
+  "name": "changelog-generator",
+  "title": "Changelog Generator",
+  "description": "Generates a human-readable changelog from merged PRs every week. Groups changes by category (features, fixes, breaking changes), writes clear descriptions, and opens a PR to update CHANGELOG.md.",
+  "category": "documentation",
+  "trigger": {
+    "type": "schedule",
+    "frequency": "weekly"
+  },
+  "recommended_schedule": "Weekly on Monday at 9am",
+  "connectors": ["github"],
+  "prompt": "Generate a changelog entry for this repository covering all changes since the last changelog update.\n\n## Steps\n\n1. Find the last entry in CHANGELOG.md (or create the file if it doesn't exist).\n2. List all PRs merged since that date using git log.\n3. For each merged PR, read the PR title, description, and diff to understand what changed.\n4. Group changes into categories:\n   - **Breaking Changes** — anything that requires users to change their code\n   - **Features** — new functionality\n   - **Bug Fixes** — corrections to existing behavior\n   - **Performance** — speed or resource improvements\n   - **Documentation** — doc updates\n   - **Internal** — refactoring, CI, dependencies\n\n5. Write a changelog entry in Keep a Changelog format:\n   ```\n   ## [Unreleased] - YYYY-MM-DD\n   \n   ### Breaking Changes\n   - Description of change (#PR_NUMBER)\n   \n   ### Features\n   - Description of feature (#PR_NUMBER)\n   ```\n\n6. Prepend the entry to CHANGELOG.md.\n7. Open a PR titled \"chore: update changelog for week of [date]\" with the changes.\n\n## Writing style\n- Write for users, not developers. \"You can now export to PDF\" not \"Added PDF export handler in ExportService\"\n- Each entry should be one clear sentence\n- Include the PR number as a link\n- Skip trivial changes (typo fixes, CI tweaks) unless they affect users",
+  "tags": ["changelog", "documentation", "release", "weekly"]
+}

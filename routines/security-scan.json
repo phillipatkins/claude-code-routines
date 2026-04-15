@@ -1,0 +1,14 @@
+{
+  "name": "security-scan",
+  "title": "Nightly Security Scanner",
+  "description": "Runs a comprehensive security audit every night. Checks dependencies for known vulnerabilities, scans code for hardcoded secrets, reviews permissions and auth patterns, and opens issues for anything found.",
+  "category": "security",
+  "trigger": {
+    "type": "schedule",
+    "frequency": "daily"
+  },
+  "recommended_schedule": "Daily at 2am",
+  "connectors": ["github"],
+  "prompt": "Run a comprehensive security audit of this repository.\n\n## Steps\n\n1. **Dependency audit**: Run the appropriate package manager audit command (npm audit, pip-audit, cargo audit, etc.). Flag any high or critical vulnerabilities.\n\n2. **Secret scanning**: Search all files for patterns that look like API keys, tokens, passwords, or credentials. Check:\n   - AWS access keys (AKIA...)\n   - Private keys (BEGIN RSA PRIVATE KEY)\n   - Generic API keys and tokens\n   - Database connection strings with passwords\n   - .env files committed to the repo\n\n3. **Code security patterns**: Look for:\n   - SQL injection vulnerabilities (string concatenation in queries)\n   - XSS risks (unescaped user input in HTML)\n   - Command injection (user input in shell commands)\n   - Insecure deserialization\n   - Hardcoded credentials\n   - Overly permissive CORS\n   - Missing authentication on endpoints\n\n4. **Permissions review**: Check file permissions, GitHub Actions permissions, and any IAM/role configurations.\n\n## Output\n\nFor each finding:\n- Open a GitHub issue with the label `security`\n- Include: severity (critical/high/medium/low), file and line number, description, and suggested fix\n- Group related findings into a single issue\n\nIf no issues found, do nothing — don't create noise.",
+  "tags": ["security", "audit", "dependencies", "secrets", "nightly"]
+}

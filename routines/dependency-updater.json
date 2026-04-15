@@ -1,0 +1,14 @@
+{
+  "name": "dependency-updater",
+  "title": "Dependency Updater",
+  "description": "Checks for outdated dependencies weekly and opens PRs to update them. Groups updates by risk level, runs tests, and provides a clear upgrade report.",
+  "category": "maintenance",
+  "trigger": {
+    "type": "schedule",
+    "frequency": "weekly"
+  },
+  "recommended_schedule": "Weekly on Tuesday at 3am",
+  "connectors": ["github"],
+  "prompt": "Check for outdated dependencies and open PRs to update them.\n\n## Steps\n\n1. **Check outdated**: Run the appropriate command for the project's package manager:\n   - npm: `npm outdated --json`\n   - Python: `pip list --outdated --format=json`\n   - Cargo: `cargo outdated`\n   - Go: `go list -u -m all`\n\n2. **Categorize updates**:\n   - **Patch** (1.2.3 → 1.2.4): Safe, usually bug fixes\n   - **Minor** (1.2.3 → 1.3.0): New features, should be compatible\n   - **Major** (1.2.3 → 2.0.0): Breaking changes, needs review\n\n3. **Create PRs**:\n   - **One PR for all patch updates**: Title \"chore(deps): patch updates\" — update all, run tests\n   - **One PR per minor update**: Title \"chore(deps): update {package} to {version}\" — update, run tests, note what's new\n   - **One PR per major update**: Title \"chore(deps): upgrade {package} to {version} [BREAKING]\" — update, run tests, list breaking changes from the changelog\n\n4. **In each PR body**, include:\n   - Current version → New version\n   - Link to changelog\n   - Whether tests pass\n   - For major updates: what breaking changes to watch for\n\n## Rules\n- Don't update if tests fail after the update\n- Don't update lockfile-only dependencies unless they have security advisories\n- Skip updates that are less than a week old (let them stabilize)",
+  "tags": ["dependencies", "updates", "maintenance", "weekly", "npm", "pip", "cargo"]
+}
